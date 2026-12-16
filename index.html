@@ -32,9 +32,9 @@
       letter-spacing:.2em;text-transform:uppercase}
     .events ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.1rem}
     .events li{max-width:75%;line-height:1.35}
-    .events .date{font-size:.75rem;letter-spacing:.08em;opacity:.75}
-    .events .venue{font-weight:600}
-    .events .city{font-size:.9rem}
+    /* Event text: band name bold, details below in normal font */
+    .events .band{font-weight:700}
+    .events .details{font-size:.9rem;font-weight:400}
     /* Leo only: left. Both: middle. Emil only: right. */
     .events li.leo-only{align-self:flex-start;text-align:left}
     .events li.both{align-self:center;text-align:center}
@@ -70,7 +70,8 @@
   <button class="toggle" id="toggle" aria-controls="events">Events</button>
 
   <script>
-  // The events come from events.csv (columns: date,city,venue,leo,emil).
+  // The events come from events.csv (columns: date,band,city,venue,country,leo,emil).
+  // Date as 2026-11-14 or 14.11.2026. Country as a two-letter code (AT, DE, ...).
   // Put an x under leo and/or emil for whoever was involved.
   const list = document.getElementById('event-list');
 
@@ -92,6 +93,16 @@
     return rows.map(r => Object.fromEntries(head.map((h, i) => [h, r[i] || ''])));
   }
 
+  // Turns 2026-11-14 or 14.11.2026 into a sortable key and a display date (14.11.2026)
+  function readDate(d){
+    let m = d.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/), y, mo, da;
+    if (m){ [, y, mo, da] = m; }
+    else if ((m = d.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/))){ [, da, mo, y] = m; }
+    else return {key: d, shown: d};
+    mo = mo.padStart(2, '0'); da = da.padStart(2, '0');
+    return {key: y + '-' + mo + '-' + da, shown: da + '.' + mo + '.' + y};
+  }
+
   function el(tag, cls, text){ const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; }
 
   fetch('events.csv', {cache: 'no-cache'})
@@ -100,13 +111,15 @@
       const yes = v => v.trim() !== '';
       const events = parseCSV(text)
         .filter(e => yes(e.leo) || yes(e.emil))
-        .sort((a, b) => b.date.localeCompare(a.date));   // newest first
+        .map(e => ({...e, d: readDate(e.date || '')}))
+        .sort((a, b) => b.d.key.localeCompare(a.d.key));   // newest first
       list.textContent = '';
       if (!events.length){ list.appendChild(el('li', 'empty both', 'No events yet')); return; }
       for (const e of events){
         const who = yes(e.leo) && yes(e.emil) ? 'both' : yes(e.leo) ? 'leo-only' : 'emil-only';
         const li = el('li', who, '');
-        li.append(el('div', 'date', e.date), el('div', 'venue', e.venue), el('div', 'city', e.city));
+        const details = [e.city, e.venue, (e.country || '').toUpperCase(), e.d.shown].filter(x => x).join(', ');
+        li.append(el('div', 'band', e.band || ''), el('div', 'details', details));
         list.appendChild(li);
       }
     })

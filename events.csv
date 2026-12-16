@@ -1,4 +1,4 @@
-date,city,venue,leo,emil
-2026-11-14,Blasser Kyren,Rhiz Wien (AT),x,x
-2026-10-03,Example City,Example Venue (Emil only),,x
-2026-08-21,Example City,Example Venue (Leo only),x,
+date,band,city,venue,country,leo,emil
+2026-11-14,Blasser Kyren,Wien,Rhiz,AT,x,x
+2026-10-03,Example Band,Example City,Example Venue,DE,,x
+2026-08-21,Example Band,Example City,Example Venue,IT,x,
