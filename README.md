@@ -17,7 +17,7 @@ Do NOT push to the repo emilhaas/emilhaas.github.io: that serves the existing si
 | Subdomain | Serves | DNS |
 |---|---|---|
 | emil.haasmartin.com | existing site Ruinas de Valdés (repo emilhaas/emilhaas.github.io, branch master, Jekyll) | CNAME emil -> emilhaas.github.io |
-| leo.haasmartin.com | new project, local folder /opt/data/projects/leo.haasmartin.com | CNAME leo -> (GitHub account TBD).github.io |
+| leo.haasmartin.com | new project, local folder /opt/data/projects/leo.haasmartin.com | CNAME leo -> emilhaas.github.io (repo emilhaas/leohaas) |
 
 Notes:
 - GitHub user "LeoHaas" already exists (created 2021, Portuguese repos) — probably not ours, so leohaas.github.io is likely unavailable.
