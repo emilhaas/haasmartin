@@ -9,8 +9,8 @@
     *{box-sizing:border-box}
     html,body{height:100%;margin:0}
     /* Font for the whole page */
-    body{display:flex;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-    a{flex:1;display:grid;place-items:center;text-decoration:none;
+    body{display:flex;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+    a.half{flex:1;display:grid;place-items:center;text-decoration:none;
       font-size:clamp(2rem,6vw,5rem);font-weight:600;letter-spacing:.05em;
       transition:background .4s ease}
     /* Colours: background and text for each half */
@@ -19,13 +19,122 @@
     /* Colours when the mouse is over a half */
     .leo:hover,.leo:focus-visible{background:#000}
     .emil:hover,.emil:focus-visible{background:#fff}
-    a:focus-visible{outline:3px solid currentColor;outline-offset:-12px}
-    @media (max-aspect-ratio:3/4){body{flex-direction:column}}
-    @media (prefers-reduced-motion:reduce){a{transition:none}}
+    a.half:focus-visible{outline:3px solid currentColor;outline-offset:-12px}
+
+    /* Events strip: width when open */
+    :root{--strip:clamp(240px,26vw,380px)}
+    /* Colours: events strip background and text */
+    .events{background:#8c8c8c;color:#111}
+    .events{width:0;overflow:hidden;transition:width .4s ease;flex:none}
+    body.open .events{width:var(--strip)}
+    .events-inner{width:var(--strip);height:100%;overflow-y:auto;padding:2rem 1.25rem}
+    .events h2{margin:0 0 1.5rem;text-align:center;font-size:.85rem;font-weight:600;
+      letter-spacing:.2em;text-transform:uppercase}
+    .events ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.1rem}
+    .events li{max-width:75%;line-height:1.35}
+    .events .date{font-size:.75rem;letter-spacing:.08em;opacity:.75}
+    .events .venue{font-weight:600}
+    .events .city{font-size:.9rem}
+    /* Leo only: left. Both: middle. Emil only: right. */
+    .events li.leo-only{align-self:flex-start;text-align:left}
+    .events li.both{align-self:center;text-align:center}
+    .events li.emil-only{align-self:flex-end;text-align:right}
+    .events .empty{text-align:center;opacity:.7}
+
+    /* "Events" button: only on touch screens (no mouse hover) */
+    .toggle{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+      z-index:2;border:0;border-radius:999px;padding:.5rem 1rem;font:inherit;font-size:.8rem;
+      letter-spacing:.15em;text-transform:uppercase;background:#8c8c8c;color:#111;cursor:pointer}
+    @media (hover:none){.toggle{display:block}}
+    body.open .toggle{opacity:0;pointer-events:none}
+
+    /* Tall screens (phones): halves stacked, strip opens in between */
+    @media (max-aspect-ratio:3/4){
+      body{flex-direction:column}
+      .events{width:auto;height:0;transition:height .4s ease}
+      body.open .events{width:auto;height:55vh}
+      .events-inner{width:auto}
+    }
+    @media (prefers-reduced-motion:reduce){a.half,.events{transition:none}}
   </style>
 </head>
 <body>
-  <a class="leo" href="https://leo.haasmartin.com">Leo</a>
-  <a class="emil" href="https://emil.haasmartin.com">Emil</a>
+  <a class="half leo" href="https://leo.haasmartin.com">Leo</a>
+  <section class="events" id="events" aria-label="Past events">
+    <div class="events-inner">
+      <h2>Past events</h2>
+      <ol id="event-list"><li class="empty both">Loading…</li></ol>
+    </div>
+  </section>
+  <a class="half emil" href="https://emil.haasmartin.com">Emil</a>
+  <button class="toggle" id="toggle" aria-controls="events">Events</button>
+
+  <script>
+  // The events come from events.csv (columns: date,city,venue,leo,emil).
+  // Put an x under leo and/or emil for whoever was involved.
+  const list = document.getElementById('event-list');
+
+  function parseCSV(text){
+    const rows = [];
+    for (const line of text.split(/\r?\n/)){
+      if (!line.trim()) continue;
+      const cells = []; let cur = '', q = false;
+      for (let i = 0; i < line.length; i++){
+        const c = line[i];
+        if (q){ if (c === '"' && line[i+1] === '"'){ cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
+        else if (c === '"') q = true;
+        else if (c === ','){ cells.push(cur.trim()); cur = ''; }
+        else cur += c;
+      }
+      cells.push(cur.trim()); rows.push(cells);
+    }
+    const head = rows.shift().map(h => h.toLowerCase());
+    return rows.map(r => Object.fromEntries(head.map((h, i) => [h, r[i] || ''])));
+  }
+
+  function el(tag, cls, text){ const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; }
+
+  fetch('events.csv', {cache: 'no-cache'})
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(text => {
+      const yes = v => v.trim() !== '';
+      const events = parseCSV(text)
+        .filter(e => yes(e.leo) || yes(e.emil))
+        .sort((a, b) => b.date.localeCompare(a.date));   // newest first
+      list.textContent = '';
+      if (!events.length){ list.appendChild(el('li', 'empty both', 'No events yet')); return; }
+      for (const e of events){
+        const who = yes(e.leo) && yes(e.emil) ? 'both' : yes(e.leo) ? 'leo-only' : 'emil-only';
+        const li = el('li', who, '');
+        li.append(el('div', 'date', e.date), el('div', 'venue', e.venue), el('div', 'city', e.city));
+        list.appendChild(li);
+      }
+    })
+    .catch(() => { list.textContent = ''; list.appendChild(el('li', 'empty both', 'No events yet')); });
+
+  // Open the strip when the mouse comes near the dividing line,
+  // close it when the mouse moves away from the strip.
+  const NEAR = 40; // pixels
+  const strip = document.getElementById('events');
+  const stacked = () => matchMedia('(max-aspect-ratio:3/4)').matches;
+  document.addEventListener('pointermove', ev => {
+    if (ev.pointerType !== 'mouse') return;   // fingers use the Events button instead
+    const open = document.body.classList.contains('open');
+    const r = strip.getBoundingClientRect();
+    const pos = stacked() ? ev.clientY : ev.clientX;
+    const a = stacked() ? r.top : r.left, b = stacked() ? r.bottom : r.right;
+    const near = pos > a - NEAR && pos < b + NEAR;
+    if (near !== open) document.body.classList.toggle('open', near);
+  });
+  document.documentElement.addEventListener('mouseleave', () => document.body.classList.remove('open'));
+
+  // Touch screens: the Events button opens it, tapping a half closes it first.
+  document.getElementById('toggle').addEventListener('click', () => document.body.classList.add('open'));
+  document.querySelectorAll('a.half').forEach(a => a.addEventListener('click', ev => {
+    if (matchMedia('(hover:none)').matches && document.body.classList.contains('open')){
+      ev.preventDefault(); document.body.classList.remove('open');
+    }
+  }));
+  </script>
 </body>
 </html>
