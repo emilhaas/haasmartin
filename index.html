@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>haasmartin.com</title>
+  <meta name="description" content="Leo and Emil">
+  <style>
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{display:flex;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{flex:1;display:grid;place-items:center;text-decoration:none;
+      font-size:clamp(2rem,6vw,5rem);font-weight:600;letter-spacing:.05em;
+      transition:flex .4s ease,background .4s ease}
+    .leo{background:#111;color:#f2f2f2}
+    .emil{background:#f2f2f2;color:#111}
+    a:hover,a:focus-visible{flex:1.25}
+    .leo:hover,.leo:focus-visible{background:#000}
+    .emil:hover,.emil:focus-visible{background:#fff}
+    a:focus-visible{outline:3px solid currentColor;outline-offset:-12px}
+    @media (max-aspect-ratio:3/4){body{flex-direction:column}}
+    @media (prefers-reduced-motion:reduce){a{transition:none}}
+  </style>
+</head>
+<body>
+  <a class="leo" href="https://leo.haasmartin.com">Leo</a>
+  <a class="emil" href="https://emil.haasmartin.com">Emil</a>
+</body>
+</html>
