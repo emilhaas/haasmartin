@@ -1,6 +1,9 @@
 # emilhaas.github.io
 
-Personal website project (private, unrelated to NEST/MOA).
-Target: GitHub Pages at https://emilhaas.github.io
+Private website project (not NEST, not MOA).
 
-Details to follow.
+## Status
+- [ ] Decide what the site is for
+- [ ] Connect to GitHub (repo: emilhaas/emilhaas.github.io)
+
+## Notes
