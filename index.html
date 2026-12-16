@@ -93,12 +93,14 @@
     return rows.map(r => Object.fromEntries(head.map((h, i) => [h, r[i] || ''])));
   }
 
-  // Turns 2026-11-14 or 14.11.2026 into a sortable key and a display date (14.11.2026)
+  // Reads dates like 2026-11-14, 14.11.2026, 14-11-2026 or 14/11/2026
+  // and shows them as 14.11.2026. Dates it can't read go to the bottom of the list.
   function readDate(d){
-    let m = d.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/), y, mo, da;
+    d = d.trim();
+    let m = d.match(/^(\d{4})[-.\/](\d{1,2})[-.\/](\d{1,2})$/), y, mo, da;
     if (m){ [, y, mo, da] = m; }
-    else if ((m = d.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/))){ [, da, mo, y] = m; }
-    else return {key: d, shown: d};
+    else if ((m = d.match(/^(\d{1,2})[-.\/](\d{1,2})[-.\/](\d{4})$/))){ [, da, mo, y] = m; }
+    else return {key: '', shown: d};
     mo = mo.padStart(2, '0'); da = da.padStart(2, '0');
     return {key: y + '-' + mo + '-' + da, shown: da + '.' + mo + '.' + y};
   }
