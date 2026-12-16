@@ -118,7 +118,10 @@
       for (const e of events){
         const who = yes(e.leo) && yes(e.emil) ? 'both' : yes(e.leo) ? 'leo-only' : 'emil-only';
         const li = el('li', who, '');
-        const details = [e.venue, e.city, (e.country || '').toUpperCase(), e.d.shown].filter(x => x).join(', ');
+        // City and country code together with a space, e.g. "Wien AT"
+        const place = [e.city, (e.country || '').toUpperCase()].filter(x => x).join(' ');
+        // Order of the details line; items are separated by ", "
+        const details = [e.venue, place, e.d.shown].filter(x => x).join(', ');
         li.append(el('div', 'band', e.band || ''), el('div', 'details', details));
         list.appendChild(li);
       }
