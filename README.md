@@ -22,3 +22,8 @@ Do NOT push to the repo emilhaas/emilhaas.github.io: that serves the existing si
 Notes:
 - GitHub user "LeoHaas" already exists (created 2021, Portuguese repos) — probably not ours, so leohaas.github.io is likely unavailable.
 - Valdés switch needs: CNAME file "emil.haasmartin.com" in repo root + url in _config.yml -> https://emil.haasmartin.com. Old emilhaas.github.io links then redirect.
+
+## Status 16.12.2026
+- GoDaddy DNS. TXT verification records exist for haasmartin.com, leo, emil.
+- leo: repo emilhaas/leohaas pushed; still needs Pages enabled + CNAME leo -> emilhaas.github.io.
+- emil / Valdés: ON HOLD — Lukas decides later whether Valdés is integrated into emil.haasmartin.com. Don't touch the Valdés repo until then.
