@@ -42,11 +42,11 @@
     }
     /* ================= end of EVENT STYLE ================= */
     .events{font-family:var(--events-font)}
-    .events-inner{width:var(--strip);height:100%;display:flex;flex-direction:column}
-    /* Upper part: future events. Lower part: past events. Each scrolls on its own. */
-    .future{flex:0 0 var(--future-height);overflow-y:auto;padding:2rem 1.25rem 1rem;
+    .events-inner{width:var(--strip);height:100%;display:flex;flex-direction:column;overflow-y:auto}
+    /* Upper part: future events (at least a quarter). Below: past events. Both scroll together. */
+    .future{flex:none;min-height:var(--future-height);padding:2rem 1.25rem 1rem;
       color:var(--future-color);font-family:var(--future-font)}
-    .past{flex:1;min-height:0;overflow-y:auto;padding:1rem 1.25rem 2rem;
+    .past{flex:none;padding:1rem 1.25rem 2rem;
       color:var(--past-color);font-family:var(--past-font)}
     .events h2{margin:0 0 1.5rem;text-align:center;font-size:.85rem;font-weight:600;
       letter-spacing:.2em;text-transform:uppercase}
