@@ -1,7 +1,38 @@
 date,band,venue,city,country,leo,emil
-2026-11-14,Blasser Kyren,Rhiz,Wien,AT,x,x
-2026-10-03,Example Band,Example Venue,Example City,DE,,x
-2026-08-21,Example Band,Example Venue,Example City,IT,x,
+
+30-05-2026,Blasser Kyren,KC Sibir,Brno,CH,x,x
+29-05-2026,Blasser Kyren,NMHJ Festival,Novy Bor,CH,x,x
+23-05-2026,Blasser Kyren,Horst Klub,Kreutzlingen,CH,x,x
+22-05-2026,Blasser Kyren,Murifeld Bunker,Bern,CH,x,x
+21-05-2026,Blasser Kyren,Le Bout du Monde,Vevey,CH,x,x
+20-05-2026,Blasser Kyren,Dachboden,Kempten,DE,x,x
+16-05-2026,Blasser Kyren,Weggeefwinkel,Rotterdam,NL,x,x
+15-05-2026,Blasser Kyren,Elbdeich Studio,Hamburg,DE,x,x
+14-05-2026,Blasser Kyren,Rotart,Berlin,DE,x,x
+13-05-2026,Blasser Kyren,Cafe V Lese,Praha,CZ,x,x
+24-04-2026,Blasser Kyren,KAPU,Linz,AT,x,x
+12-02-2026,Modecenter,Radiokulturhaus,Wien,AT,x,,
+12-02-2026,Blasser Kyren,Radiokulturhaus,Wien,AT,x,x
+08-11-2025,Modecenter,Na Věčnosti,Znojmo,x,,
+08-11-2025,Blasser Kyren,Na Věčnosti,Znojmo,CZ,x,x
+07-11-2025,Modecenter,Beats From Basement,Praha,CZ,x,,
+07-11-2025,Blasser Kyren,Beats From Basement,Praha,CZ,x,x
+16-10-2025,Blasser Kyren,Kramladen,Wien,AT,x,x
+09-05-2025,Blasser Kyren,Celeste,Wien,AT,x,x
+27-03-2025,Blasser Kyren,Flucc,Wien,AT,x,x
+28-02-2025,Blasser Kyren,Horst Klub,Kreutzlingen,CH,x,x
+25-02-2025,Blasser Kyren,Le Lion d'Or,La Clusaz,FR,x,x
+22-02-2025,Mohama Saz,Sala Copérnico,Madrid,ES,,x
+22-02-2025,Blasser Kyren,Sala Copérnico,Madrid,ES,x,x
+21-02-2025,Blasser Kyren,Sala Z,Zaragoza,ES,x,x
+20-02-2025,Blasser Kyren,Heliogabal,Barcelona,ES,x,x
+18-02-2025,Blasser Kyren,Bar Regula,Bern,CH,x,x
+07-02-2025,Blasser Kyren,Cafe Piksla,Brno,CZ,x,x
+11-11-2024,Blasser Kyren,Arena,Wien,AT,x,x
+09-11-2024,Blasser Kyren,Sala Apolo,Barcelona,ES,x,x
+28-06-2024,Blasser Kyren,Freihausviertelfest,Wien,AT,x,x
+22-06-2024,Blasser Kyren,Krenfest,Passau,DE,x,x
+12-04-2024,Blasser Kyren,Rhiz,Wien,AT,x,x
 02-12-2023,Lupus,Music House,Graz,AT,x,,
 19-11-2023,Lupus,Kollektiv Kaorle,Wien,AT,x,,
 27-07-2023,ANDO,KAPU,Linz,AT,x,x
@@ -11,6 +42,8 @@ date,band,venue,city,country,leo,emil
 10.06.2023,Blasser Kyren,Lurx Fest,Colle Isarco,IT,x,x
 10.06.2023,Lupus,Lurx Fest,Colle Isarco,IT,x,,
 25.03.2023,Lupus,Venster99,Wien,AT,x,,
+20-01-2023,ANDO,AKBild Rundgang,Wien,AT,x,x
+20-01-2023,Blasser Kyren,AKBild Rundgang,Wien,AT,x,x
 19-11-2022,ANDO,Pink Whale,Bratislava,SK,x,x
 19-11-2022,Blasser Kyren,Pink Whale,Bratislava,SK,x,x
 19-11-2022,Lupus,Pink Whale,Bratislava,SK,x,,
@@ -24,14 +57,21 @@ date,band,venue,city,country,leo,emil
 12-11-2022,ANDO,Ankerhaide,München,DE,x,x
 12-11-2022,Blasser Kyren,Ankerhaide,München,DE,x,x
 12-11-2022,Lupus,Ankerhaide,München,DE,x,,
+16-07-2022,Blasser Kyren,Rhiz,Wien,AT,x,x
 17-06-2022,ANDO,Friedel Gastro,Greifenstein,AT,x,x
 17-12-2021,ANDO,Viper Room,Wien,AT,x,x
 23-07-2021,Blasser Kyren,Chelsea,Wien,AT,x,x
 23-07-2021,Lupus,Chelsea,Wien,AT,x,,
-21-03-2020,Lupus,Arena, Wien,AT,x,,
+13-11-2020,Blasser Kyren,Chelsea,Wien,AT,x,,
+23-10-2021,Blasser Kyren,Rhiz,Wien,AT,x,x
+21-03-2020,Lupus,Arena,Wien,AT,x,,
+17-03-2020,Blasser Kyren,Venster99,Wien,AT,x,,
+13-12-2019,Blasser Kyren,Angewandte,Wien,AT,x,,
 07-12-2019,Lupus,Einbaumöbel,Wien,AT,x,,
+30-10-2019,Blasser Kyren,Beograd,Wien,AT,x,,
 28-07-2019,Lupus,Stadl am Moos,Sterzing,IT,x,,
 05-07-2019,Lupus,Stick & Stone Festival,Nikolsdorf,AT,x,,
+02-07-2019, Blasser Kyren,Ottensheim Open Air,Ottensheim,AT,x,,
 21-06-2019,Lupus,St. Marx,Wien,AT,x,,
 19-06-2019,Lupus,Venster99,Wien,AT,x,,
 29-05-2019,Lupus,Gürtel Connection,Wien,AT,x,,
