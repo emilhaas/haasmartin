@@ -27,14 +27,35 @@
     .events{background:#8c8c8c;color:#111}
     .events{width:0;overflow:hidden;transition:width .4s ease;flex:none}
     body.open .events{width:var(--strip)}
-    .events-inner{width:var(--strip);height:100%;overflow-y:auto;padding:2rem 1.25rem}
+    /* ================= EVENT STYLE: change colours and fonts here =================
+       Search for "EVENT STYLE" to find this block again.
+       Colours: #000 = black, #333 = dark grey, #fff = white (or names like "darkred").  */
+    :root{
+      --events-font: system-ui,-apple-system,"Segoe UI",sans-serif;  /* font of the whole strip */
+      --future-color: #000;      /* future events (upper quarter): text colour */
+      --past-color:   #333;      /* past events (rest of the strip): text colour */
+      --future-font:  inherit;   /* font for future events only ("inherit" = same as strip) */
+      --past-font:    inherit;   /* font for past events only */
+      --band-size:    1rem;      /* size of the band name */
+      --details-size: .9rem;     /* size of the venue / city / date line */
+      --future-height: 25%;      /* how much of the strip the future events get */
+    }
+    /* ================= end of EVENT STYLE ================= */
+    .events{font-family:var(--events-font)}
+    .events-inner{width:var(--strip);height:100%;display:flex;flex-direction:column}
+    /* Upper part: future events. Lower part: past events. Each scrolls on its own. */
+    .future{flex:0 0 var(--future-height);overflow-y:auto;padding:2rem 1.25rem 1rem;
+      color:var(--future-color);font-family:var(--future-font)}
+    .past{flex:1;min-height:0;overflow-y:auto;padding:1rem 1.25rem 2rem;
+      color:var(--past-color);font-family:var(--past-font)}
     .events h2{margin:0 0 1.5rem;text-align:center;font-size:.85rem;font-weight:600;
       letter-spacing:.2em;text-transform:uppercase}
+    .events h2:empty{display:none}   /* an empty heading takes no space */
     .events ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.1rem}
     .events li{max-width:75%;line-height:1.35}
     /* Event text: band name bold, details below in normal font */
-    .events .band{font-weight:700}
-    .events .details{font-size:.9rem;font-weight:400}
+    .events .band{font-weight:700;font-size:var(--band-size)}
+    .events .details{font-size:var(--details-size);font-weight:400}
     /* Leo only: left. Both: middle. Emil only: right. */
     .events li.leo-only{align-self:flex-start;text-align:left}
     .events li.both{align-self:center;text-align:center}
@@ -60,20 +81,32 @@
 </head>
 <body>
   <a class="half leo" href="https://leo.haasmartin.com">Leo</a>
-  <section class="events" id="events" aria-label="Past events">
+  <section class="events" id="events" aria-label="Events">
     <div class="events-inner">
-      <h2></h2>
-      <ol id="event-list"><li class="empty both">Loading…</li></ol>
+      <!-- Upper quarter: future events. Type a heading between <h2> and </h2> if you want one. -->
+      <div class="future">
+        <h2></h2>
+        <ol id="future-list"></ol>
+      </div>
+      <!-- Rest of the strip: past events -->
+      <div class="past">
+        <h2></h2>
+        <ol id="event-list"><li class="empty both">Loading…</li></ol>
+      </div>
     </div>
   </section>
   <a class="half emil" href="https://emil.haasmartin.com">Emil</a>
   <button class="toggle" id="toggle" aria-controls="events">Events</button>
 
   <script>
-  // The events come from events.csv (columns: date,band,city,venue,country,leo,emil).
+  // The events come from events.csv (columns: date,band,venue,city,country,leo,emil).
   // Date as 2026-11-14 or 14.11.2026. Country as a two-letter code (AT, DE, ...).
   // Put an x under leo and/or emil for whoever was involved.
+  // Events from today on go into the upper quarter (future), older ones below (past).
   const list = document.getElementById('event-list');
+  const futureList = document.getElementById('future-list');
+  // Text shown when there are no future events. Leave the quotes empty ('') for nothing.
+  const NO_FUTURE = 'No upcoming events';
 
   function parseCSV(text){
     const rows = [];
@@ -115,22 +148,33 @@
         .filter(e => yes(e.leo) || yes(e.emil))
         .map(e => ({...e, d: readDate(e.date || '')}))
         .sort((a, b) => b.d.key.localeCompare(a.d.key));   // newest first
-      list.textContent = '';
-      if (!events.length){ list.appendChild(el('li', 'empty both', 'No events yet')); return; }
-      for (const e of events){
-        const who = yes(e.leo) && yes(e.emil) ? 'both' : yes(e.leo) ? 'leo-only' : 'emil-only';
-        const li = el('li', who, '');
-        // Country code in brackets, e.g. "(AT)". Text you want to SEE goes inside quotes.
-        const code = e.country ? '(' + e.country.toUpperCase() + ')' : '';
-        // City and country code together with a space, e.g. "Wien (AT)"
-        const place = [e.city, code].filter(x => x).join(' ');
-        // Order of the details line; items are separated by ", "
-        const details = [e.venue, place, e.d.shown].filter(x => x).join(', ');
-        li.append(el('div', 'band', e.band || ''), el('div', 'details', details));
-        list.appendChild(li);
-      }
+      // Today's date in the same form as the keys, e.g. 2026-12-17
+      const now = new Date();
+      const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      const future = events.filter(e => e.d.key && e.d.key >= today).reverse();   // soonest first
+      const past = events.filter(e => !(e.d.key && e.d.key >= today));            // newest first
+      list.textContent = ''; futureList.textContent = '';
+      if (!future.length && NO_FUTURE) futureList.appendChild(el('li', 'empty both', NO_FUTURE));
+      for (const e of future) futureList.appendChild(item(e));
+      if (!past.length){ list.appendChild(el('li', 'empty both', 'No events yet')); return; }
+      for (const e of past) list.appendChild(item(e));
     })
     .catch(() => { list.textContent = ''; list.appendChild(el('li', 'empty both', 'No events yet')); });
+
+  // Builds one event: band name, then the details line.
+  function item(e){
+    const yes = v => v.trim() !== '';
+    const who = yes(e.leo) && yes(e.emil) ? 'both' : yes(e.leo) ? 'leo-only' : 'emil-only';
+    const li = el('li', who, '');
+    // Country code in brackets, e.g. "(AT)". Text you want to SEE goes inside quotes.
+    const code = e.country ? '(' + e.country.toUpperCase() + ')' : '';
+    // City and country code together with a space, e.g. "Wien (AT)"
+    const place = [e.city, code].filter(x => x).join(' ');
+    // Order of the details line; items are separated by ", "
+    const details = [e.venue, place, e.d.shown].filter(x => x).join(', ');
+    li.append(el('div', 'band', e.band || ''), el('div', 'details', details));
+    return li;
+  }
 
   // Open the strip when the mouse comes near the dividing line,
   // close it when the mouse moves away from the strip.
