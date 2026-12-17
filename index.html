@@ -42,7 +42,9 @@
     }
     /* ================= end of EVENT STYLE ================= */
     .events{font-family:var(--events-font)}
-    .events-inner{width:var(--strip);height:100%;display:flex;flex-direction:column;overflow-y:auto}
+    .events-inner{width:var(--strip);height:100%;display:flex;flex-direction:column;overflow-y:auto;
+      scrollbar-width:none}                                  /* hide the scroll bar (still scrolls) */
+    .events-inner::-webkit-scrollbar{display:none}           /* same for Safari and older Chrome */
     /* Upper part: future events (at least a quarter). Below: past events. Both scroll together. */
     .future{flex:none;min-height:var(--future-height);padding:2rem 1.25rem 1rem;
       color:var(--future-color);font-family:var(--future-font)}
