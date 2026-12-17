@@ -1,7 +1,7 @@
 date,band,venue,city,country,leo,emil
 
-30-05-2026,Blasser Kyren,KC Sibir,Brno,CH,x,x
-29-05-2026,Blasser Kyren,NMHJ Festival,Novy Bor,CH,x,x
+30-05-2026,Blasser Kyren,KC Sibir,Brno,CZ,x,x
+29-05-2026,Blasser Kyren,NMHJ Festival,Novy Bor,CZ,x,x
 23-05-2026,Blasser Kyren,Horst Klub,Kreutzlingen,CH,x,x
 22-05-2026,Blasser Kyren,Murifeld Bunker,Bern,CH,x,x
 21-05-2026,Blasser Kyren,Le Bout du Monde,Vevey,CH,x,x
@@ -50,7 +50,7 @@ date,band,venue,city,country,leo,emil
 17-11-2022,ANDO,Flucc Wanne,Wien,AT,x,x
 17-11-2022,Blasser Kyren,Flucc Wanne,Wien,AT,x,x
 17-11-2022,Lupus,Flucc Wanne,Wien,AT,x,,
-16-11-2022,ANDO,SUB,Graz,AT,x,x
+16-11-2022,ANDO,Sub,Graz,AT,x,x
 16-11-2022,Blasser Kyren,Sub,Graz,AT,x,x
 15-11-2022,ANDO,Café Smaragd,Linz,AT,x,x
 15-11-2022,Blasser Kyren,Café Smaragd,Linz,AT,x,x
